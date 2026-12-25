@@ -144,15 +144,33 @@ public final class DeathRules {
 
     private static int calculateKeptExperience(ServerPlayer player) {
         int keptPercent = FairlandsGameRules.deathXpKeepPercent(player.level());
-        int percentageKeptExperience = Math.floorDiv(player.totalExperience * keptPercent, 100);
-        int maximumKeptExperience = player.totalExperience - expectedDeathExperienceDrop(player);
+        int experience = currentExperience(player);
+        int percentageKeptExperience = (int) ((long) experience * keptPercent / 100);
+        int maximumKeptExperience = experience - expectedDeathExperienceDrop(player, experience);
         return Math.clamp(percentageKeptExperience, 0, Math.max(0, maximumKeptExperience));
     }
 
-    private static int expectedDeathExperienceDrop(ServerPlayer player) {
+    // Player.totalExperience never goes down when levels are spent, so derive the points from the level bar.
+    private static int currentExperience(ServerPlayer player) {
+        double pointsInLevel = player.experienceProgress * player.getXpNeededForNextLevel();
+        return (int) Math.min(Integer.MAX_VALUE, experienceForLevel(player.experienceLevel) + Math.round(pointsInLevel));
+    }
+
+    private static double experienceForLevel(int level) {
+        double squared = (double) level * level;
+        if (level <= 16) {
+            return squared + 6 * level;
+        }
+        if (level <= 31) {
+            return 2.5 * squared - 40.5 * level + 360;
+        }
+        return 4.5 * squared - 162.5 * level + 2220;
+    }
+
+    private static int expectedDeathExperienceDrop(ServerPlayer player, int experience) {
         int uncappedReward = player.experienceLevel * 7;
         int cappedReward = Math.min(uncappedReward, FairlandsGameRules.deathXpDropCap(player.level()));
-        return Math.min(cappedReward, player.totalExperience);
+        return Math.min(cappedReward, experience);
     }
 
     private static void restoreKeptExperience(ServerPlayer player, int keptExperience) {
