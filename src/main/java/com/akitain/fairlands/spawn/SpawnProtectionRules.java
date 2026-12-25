@@ -1,5 +1,6 @@
 package com.akitain.fairlands.spawn;
 
+import com.akitain.fairlands.combat.CombatLoggingRules;
 import com.akitain.fairlands.rule.FairlandsGameRules;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.minecraft.core.BlockPos;
@@ -8,6 +9,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.OwnableEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
@@ -21,8 +23,8 @@ public final class SpawnProtectionRules {
         ServerLivingEntityEvents.ALLOW_DAMAGE.register(SpawnProtectionRules::canDamageEntity);
     }
 
-    public static boolean protectsExplosion(ServerLevel level, double x, double y, double z) {
-        return explosionProtectionEnabled(level) && isProtected(level, BlockPos.containing(x, y, z));
+    public static boolean protectsBlock(ServerLevel level, BlockPos pos) {
+        return FairlandsGameRules.spawnProtectionExplosionsEnabled(level) && isProtected(level, pos);
     }
 
     public static boolean blocksWitherSpawn(Level level, BlockPos pos) {
@@ -38,22 +40,28 @@ public final class SpawnProtectionRules {
             return true;
         }
 
-        ServerLevel level = victim.level();
-        if (!FairlandsGameRules.spawnProtectionPvpEnabled(level) || !isProtected(level, victim.blockPosition())) {
+        ServerPlayer attacker = responsiblePlayer(source.getEntity());
+        if (attacker == null || attacker == victim || !FairlandsGameRules.spawnProtectionPvpEnabled(victim.level())) {
+            return true;
+        }
+        if (!isShielded(victim) && !isShielded(attacker)) {
             return true;
         }
 
-        Entity attacker = source.getEntity();
-        if (!(attacker instanceof ServerPlayer player) || player == victim) {
-            return true;
-        }
-
-        sendProtectedSpawnMessage(player);
+        sendProtectedSpawnMessage(attacker);
         return false;
     }
 
-    private static boolean explosionProtectionEnabled(ServerLevel level) {
-        return FairlandsGameRules.spawnProtectionEnabled(level) && FairlandsGameRules.spawnProtectionExplosionsEnabled(level);
+    private static ServerPlayer responsiblePlayer(Entity attacker) {
+        if (attacker instanceof ServerPlayer player) {
+            return player;
+        }
+        return attacker instanceof OwnableEntity pet && pet.getOwner() instanceof ServerPlayer owner ? owner : null;
+    }
+
+    // A fight started outside follows both players in, so spawn is no escape from combat.
+    private static boolean isShielded(ServerPlayer player) {
+        return isProtected(player.level(), player.blockPosition()) && !CombatLoggingRules.isInCombat(player);
     }
 
     private static boolean isProtected(ServerLevel level, BlockPos pos) {

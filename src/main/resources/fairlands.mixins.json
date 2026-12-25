@@ -12,7 +12,7 @@
         "PotionBrewingMixin",
         "PotionContentsMixin",
         "RespawnAnchorBlockMixin",
-        "ServerLevelMixin",
+        "ServerExplosionMixin",
         "ServerPlayerMixin",
         "ServerPlayerVisibilityMixin",
         "TidalDraughtUseMixin",

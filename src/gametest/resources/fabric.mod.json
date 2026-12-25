@@ -7,8 +7,9 @@
     "entrypoints": {
         "fabric-gametest": [
             "com.akitain.fairlands.gametest.BonusHeartTests",
+            "com.akitain.fairlands.gametest.DeathTests",
             "com.akitain.fairlands.gametest.CombatTests",
-            "com.akitain.fairlands.gametest.DeathTests"
+            "com.akitain.fairlands.gametest.SpawnProtectionTests"
         ]
     },
     "depends": {

@@ -38,6 +38,11 @@ public final class CombatLoggingRules {
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> applyPendingPenalty(handler.getPlayer(), server));
     }
 
+    public static boolean isInCombat(ServerPlayer player) {
+        CombatTag tag = COMBAT_TAGS.get(player.getUUID());
+        return tag != null && tag.expiresAtTick > player.level().getServer().getTickCount();
+    }
+
     private static void tagPvPCombat(LivingEntity entity, DamageSource source, float baseDamageTaken, float damageTaken, boolean blocked) {
         if (!(entity instanceof ServerPlayer victim) || damageTaken <= 0.0F) {
             return;
