@@ -1,0 +1,15 @@
+{
+    "schemaVersion": 1,
+    "id": "fairlands-gametest",
+    "version": "1.0.0",
+    "name": "Fairlands Game Tests",
+    "environment": "*",
+    "entrypoints": {
+        "fabric-gametest": [
+            "com.akitain.fairlands.gametest.CombatTests"
+        ]
+    },
+    "depends": {
+        "fairlands": "*"
+    }
+}
