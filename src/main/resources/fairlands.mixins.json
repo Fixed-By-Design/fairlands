@@ -9,6 +9,8 @@
         "MinecraftServerStatusMixin",
         "OreFeatureMixin",
         "PlayerMixin",
+        "PotionBrewingMixin",
+        "PotionContentsMixin",
         "RespawnAnchorBlockMixin",
         "ServerLevelMixin",
         "ServerPlayerMixin",

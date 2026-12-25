@@ -3,13 +3,11 @@ package com.akitain.fairlands.mixin;
 import com.akitain.fairlands.alchemy.FairlandsAlchemy;
 import com.akitain.fairlands.health.BonusHeartsRules;
 import com.akitain.fairlands.health.BonusHeartsShake;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.alchemy.PotionContents;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -25,7 +23,7 @@ public class TidalDraughtUseMixin {
     private void fairlands$refuseTidalDraughtAtCap(Level level, Player player, InteractionHand hand,
                                                    CallbackInfoReturnable<InteractionResult> cir) {
         ItemStack stack = player.getItemInHand(hand);
-        if (!isTidalDraught(stack) || !isAtCap(player)) {
+        if (!FairlandsAlchemy.isTidalDraught(stack) || !isAtCap(player)) {
             return;
         }
 
@@ -34,13 +32,6 @@ public class TidalDraughtUseMixin {
         }
 
         cir.setReturnValue(InteractionResult.FAIL);
-    }
-
-    @Unique
-    private static boolean isTidalDraught(ItemStack stack) {
-        PotionContents contents = stack.get(DataComponents.POTION_CONTENTS);
-        return contents != null && contents.potion()
-                .map(potion -> potion.is(FairlandsAlchemy.TIDAL_DRAUGHT)).orElse(false);
     }
 
     @Unique

@@ -6,6 +6,7 @@
     "environment": "*",
     "entrypoints": {
         "fabric-gametest": [
+            "com.akitain.fairlands.gametest.BonusHeartTests",
             "com.akitain.fairlands.gametest.CombatTests"
         ]
     },
