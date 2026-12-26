@@ -7,11 +7,10 @@ import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownLingeringPotion;
+import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.PotionContents;
-import net.minecraft.world.item.alchemy.Potions;
 
 import static com.akitain.fairlands.gametest.TestPlayers.dieAndRespawn;
 import static com.akitain.fairlands.gametest.TestPlayers.floor;
@@ -38,17 +37,28 @@ public final class BonusHeartTests {
         h.succeed();
     }
 
-    @GameTest
-    public void draughtCannotBecomeSplashOrLingering(GameTestHelper h) {
-        PotionBrewing brewing = h.getLevel().potionBrewing();
-        ItemStack water = PotionContents.createItemStack(Items.POTION, Potions.WATER);
-        h.assertTrue(brewing.hasMix(water, new ItemStack(Items.GUNPOWDER)), "other potions still brew into splash potions");
-        h.assertFalse(brewing.hasMix(draught(), new ItemStack(Items.GUNPOWDER)), "tidal draught refuses gunpowder");
-        h.succeed();
+    @GameTest(maxTicks = 60)
+    public void splashGrantsOneHeartToEveryPlayerHit(GameTestHelper h) {
+        floor(h);
+        ServerPlayer first = join(h);
+        ServerPlayer second = join(h);
+        ItemStack stack = PotionContents.createItemStack(Items.SPLASH_POTION, FairlandsAlchemy.TIDAL_DRAUGHT);
+        ThrownSplashPotion potion = new ThrownSplashPotion(h.getLevel(), first.getX(), first.getY() + 1.5, first.getZ(), stack);
+        potion.setDeltaMovement(0, -0.6, 0);
+        h.getLevel().addFreshEntity(potion);
+        h.runAfterDelay(30, () -> {
+            int firstHearts = BonusHeartsRules.getHearts(first);
+            int secondHearts = BonusHeartsRules.getHearts(second);
+            leave(first);
+            leave(second);
+            h.assertValueEqual(firstHearts, 1, "hearts of the first player");
+            h.assertValueEqual(secondHearts, 1, "hearts of the second player");
+            h.succeed();
+        });
     }
 
     @GameTest(maxTicks = 200)
-    public void lingeringCloudGrantsNoHeart(GameTestHelper h) {
+    public void lingeringCloudGrantsOneHeartAtMost(GameTestHelper h) {
         floor(h);
         ServerPlayer p = join(h);
         ItemStack stack = PotionContents.createItemStack(Items.LINGERING_POTION, FairlandsAlchemy.TIDAL_DRAUGHT);
@@ -59,13 +69,13 @@ public final class BonusHeartTests {
         h.runAfterDelay(150, () -> {
             int hearts = BonusHeartsRules.getHearts(p);
             leave(p);
-            h.assertValueEqual(hearts, 0, "hearts from a lingering cloud");
+            h.assertValueEqual(hearts, 1, "hearts after standing in one cloud for seven seconds");
             h.succeed();
         });
     }
 
     @GameTest(maxTicks = 60)
-    public void tippedArrowGrantsNoHeart(GameTestHelper h) {
+    public void tippedArrowGrantsOneHeart(GameTestHelper h) {
         floor(h);
         ServerPlayer p = join(h);
         ItemStack stack = PotionContents.createItemStack(Items.TIPPED_ARROW, FairlandsAlchemy.TIDAL_DRAUGHT);
@@ -77,7 +87,7 @@ public final class BonusHeartTests {
             boolean hit = p.getHealth() < p.getMaxHealth() || hearts > 0;
             leave(p);
             h.assertTrue(hit, "setup: the arrow hit the player");
-            h.assertValueEqual(hearts, 0, "hearts from a tipped arrow");
+            h.assertValueEqual(hearts, 1, "hearts from a tipped arrow");
             h.succeed();
         });
     }
