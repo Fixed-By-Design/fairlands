@@ -56,6 +56,7 @@ Default kept tool/weapon groups include swords, axes, pickaxes, shovels, hoes, s
 - Drinking one grants a permanent bonus heart, up to 5 (`bonusHeartsMax`).
 - Dying removes every bonus heart.
 - Splash and lingering draughts, and arrows of the tides, give a heart to the players they hit. A lingering cloud gives each player one heart at most.
+- One lingering draught crafts a single arrow of the tides instead of eight.
 - Hearts of the Sea can also be fished up as a rare treasure.
 
 ### Respawn Setup

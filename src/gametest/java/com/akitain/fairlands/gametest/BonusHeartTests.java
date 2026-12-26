@@ -3,6 +3,7 @@ package com.akitain.fairlands.gametest;
 import com.akitain.fairlands.alchemy.FairlandsAlchemy;
 import com.akitain.fairlands.health.BonusHeartsRules;
 import net.fabricmc.fabric.api.gametest.v1.GameTest;
+import net.minecraft.core.Holder;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.projectile.arrow.Arrow;
@@ -10,7 +11,15 @@ import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownLinge
 import net.minecraft.world.entity.projectile.throwableitemprojectile.ThrownSplashPotion;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.Potion;
 import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.item.alchemy.Potions;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 
 import static com.akitain.fairlands.gametest.TestPlayers.dieAndRespawn;
 import static com.akitain.fairlands.gametest.TestPlayers.floor;
@@ -90,5 +99,22 @@ public final class BonusHeartTests {
             h.assertValueEqual(hearts, 1, "hearts from a tipped arrow");
             h.succeed();
         });
+    }
+
+    @GameTest
+    public void oneLingeringDraughtCraftsOneArrow(GameTestHelper h) {
+        ItemStack tides = craftArrows(h, FairlandsAlchemy.TIDAL_DRAUGHT);
+        h.assertTrue(FairlandsAlchemy.isTidalDraught(tides), "the arrow keeps the potion");
+        h.assertValueEqual(tides.getCount(), 1, "arrows of the tides per lingering draught");
+        h.assertValueEqual(craftArrows(h, Potions.HEALING).getCount(), 8, "arrows from any other lingering potion");
+        h.succeed();
+    }
+
+    private static ItemStack craftArrows(GameTestHelper h, Holder<Potion> potion) {
+        List<ItemStack> grid = new ArrayList<>(Collections.nCopies(9, new ItemStack(Items.ARROW)));
+        grid.set(4, PotionContents.createItemStack(Items.LINGERING_POTION, potion));
+        CraftingInput input = CraftingInput.of(3, 3, grid);
+        return h.getLevel().getServer().getRecipeManager().getRecipeFor(RecipeType.CRAFTING, input, h.getLevel())
+                .orElseThrow().value().assemble(input);
     }
 }

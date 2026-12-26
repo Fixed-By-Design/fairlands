@@ -6,6 +6,7 @@
         "AreaEffectCloudMixin",
         "ClientboundPlayerInfoUpdatePacketAccessor",
         "CreeperMixin",
+        "ImbueRecipeMixin",
         "LivingEntityMixin",
         "MinecraftServerStatusMixin",
         "OreFeatureMixin",
