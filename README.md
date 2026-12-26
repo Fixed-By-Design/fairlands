@@ -77,6 +77,7 @@ Default kept tool/weapon groups include swords, axes, pickaxes, shovels, hoes, s
 - Protects every block inside the zone from destructive explosions and their fire, wherever the explosion starts.
 - Wind charges still work on doors, trapdoors and buttons.
 - Blocks wither spawning inside the protected zone.
+- Shows a title when a player enters or leaves the zone, naming the protections that are enabled. Turn it off with `fairlands:spawn_zone_titles`.
 - Does not block normal player building or mining.
 - The respawn setup restriction uses its own larger radius, so only bed and respawn anchor spawn points are limited beyond the safe zone.
 

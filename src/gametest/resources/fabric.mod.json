@@ -9,7 +9,8 @@
             "com.akitain.fairlands.gametest.BonusHeartTests",
             "com.akitain.fairlands.gametest.DeathTests",
             "com.akitain.fairlands.gametest.CombatTests",
-            "com.akitain.fairlands.gametest.SpawnProtectionTests"
+            "com.akitain.fairlands.gametest.SpawnProtectionTests",
+            "com.akitain.fairlands.gametest.SpawnZoneTitleTests"
         ]
     },
     "depends": {
