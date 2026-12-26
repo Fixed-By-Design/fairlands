@@ -31,7 +31,7 @@
   "message.fairlands.spawn_zone.entered.pvp_and_explosions": "PvP et explosions bloqués",
   "message.fairlands.spawn_zone.entered.pvp": "PvP bloqué",
   "message.fairlands.spawn_zone.entered.explosions": "Les explosions épargnent les blocs",
-  "message.fairlands.spawn_zone.left": "Vous quittez le spawn",
+  "message.fairlands.spawn_zone.left": "Hors du spawn",
   "message.fairlands.spawn_zone.left.pvp_and_explosions": "PvP et explosions actifs",
   "message.fairlands.spawn_zone.left.pvp": "PvP actif",
   "message.fairlands.spawn_zone.left.explosions": "Les explosions cassent les blocs",
