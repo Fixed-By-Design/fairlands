@@ -73,6 +73,11 @@ public final class FairlandsGameRules {
             .category(GameRuleCategory.PLAYER)
             .buildAndRegister(Fairlands.id("spawn_protection_explosions"));
 
+    public static final GameRule<Boolean> SPAWN_ZONE_TITLES = GameRuleBuilder
+            .forBoolean(true)
+            .category(GameRuleCategory.PLAYER)
+            .buildAndRegister(Fairlands.id("spawn_zone_titles"));
+
     public static final GameRule<Integer> END_CRYSTAL_PLAYER_DAMAGE_CAP = GameRuleBuilder
             .forInteger(8)
             .range(0, 100)
@@ -215,6 +220,10 @@ public final class FairlandsGameRules {
     public static boolean spawnProtectionExplosionsEnabled(ServerLevel level) {
         GameRules gameRules = level.getGameRules();
         return gameRules.get(SPAWN_PROTECTION_EXPLOSIONS) && gameRules.get(SPAWN_PROTECTION_EXPLOSIONS_ALIAS);
+    }
+
+    public static boolean spawnZoneTitlesEnabled(ServerLevel level) {
+        return level.getGameRules().get(SPAWN_ZONE_TITLES);
     }
 
     public static int endCrystalPlayerDamageCap(ServerLevel level) {

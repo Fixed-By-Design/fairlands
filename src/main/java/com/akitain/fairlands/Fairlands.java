@@ -9,6 +9,7 @@ import com.akitain.fairlands.alchemy.FairlandsAlchemy;
 import com.akitain.fairlands.alchemy.TidalLoot;
 import com.akitain.fairlands.rule.FairlandsGameRules;
 import com.akitain.fairlands.spawn.SpawnProtectionRules;
+import com.akitain.fairlands.spawn.SpawnZoneTitles;
 import com.akitain.fairlands.visibility.TabVisibilityRules;
 import com.akitain.fairlands.world.WorldProgressionDebugCommand;
 import eu.midnightdust.lib.config.MidnightConfig;
@@ -28,6 +29,7 @@ public final class Fairlands implements ModInitializer {
         BonusHeartsRules.register();
         CombatLoggingRules.register();
         SpawnProtectionRules.register();
+        SpawnZoneTitles.register();
         TabVisibilityRules.register();
         FeedbackCommand.register();
         WorldProgressionDebugCommand.register();

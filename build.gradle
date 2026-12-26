@@ -43,6 +43,15 @@ dependencies {
     include midnightlib
 }
 
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = "fairlands-gametest"
+        enableClientGameTests = false
+        eula = true
+    }
+}
+
 processResources {
     inputs.property "version", project.version
     filesMatching("fabric.mod.json") {

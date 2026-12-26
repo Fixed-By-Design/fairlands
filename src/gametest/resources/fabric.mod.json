@@ -1,0 +1,19 @@
+{
+    "schemaVersion": 1,
+    "id": "fairlands-gametest",
+    "version": "1.0.0",
+    "name": "Fairlands Game Tests",
+    "environment": "*",
+    "entrypoints": {
+        "fabric-gametest": [
+            "com.akitain.fairlands.gametest.BonusHeartTests",
+            "com.akitain.fairlands.gametest.DeathTests",
+            "com.akitain.fairlands.gametest.CombatTests",
+            "com.akitain.fairlands.gametest.SpawnProtectionTests",
+            "com.akitain.fairlands.gametest.SpawnZoneTitleTests"
+        ]
+    },
+    "depends": {
+        "fairlands": "*"
+    }
+}
